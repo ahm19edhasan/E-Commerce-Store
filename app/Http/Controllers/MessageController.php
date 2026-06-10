@@ -10,11 +10,11 @@ class MessageController extends Controller
 {
 
     public function __construct()
-    {   
+    {
         $this->middleware('auth');
     }
 
-    public function index() 
+    public function index()
     {
         return view('chat');
     }
@@ -24,8 +24,6 @@ class MessageController extends Controller
         $request->validate([
             'message' => 'required',
         ]);
-
-
 
         broadcast(new MessageSent($request->message, Auth::user()));
 
